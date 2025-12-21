@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Happy  Birthday 🌻</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ---------- 1. Variables & Reset ---------- */
+    :root {
+      --card-width: min(85vw, 400px);
+      --card-height: min(130vw, 600px); 
+      --gold: #FFD700;
+      --orange: #FF8C00;
+      --brown: #3E2723;
+      --green: #2E7D32;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0f1c3f 0%, #1a3a6c 100%);
+      height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: background 2s ease;
+      padding: 10px;
+    }
+
+    body.morning {
+      background: linear-gradient(135deg, #87CEEB 0%, #E0F7FA 100%);
+    }
+
+    /* ---------- 2. The Card Container ---------- */
+    .scene {
+      width: var(--card-width);
+      height: var(--card-height);
+      perspective: 1500px;
+      position: relative;
+    }
+
+    .card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 1.2s cubic-bezier(0.4, 0.2, 0.2, 1);
+      cursor: pointer;
+    }
+
+    .card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      background: #fff;
+    }
+
+    /* ---------- 3. FRONT FACE ---------- */
+    .front {
+      background: linear-gradient(to bottom, #81d4fa 0%, #b3e5fc 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .front-title {
+      position: absolute;
+      top: 10%;
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.8rem, 6vw, 2.8rem);
+      color: #fff;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 1s ease;
+      width: 100%;
+      text-align: center;
+      z-index: 10;
+      padding: 0 15px;
+    }
+    .front-title.show { opacity: 1; transform: translateY(0); }
+
+    .sun {
+      position: absolute;
+      width: clamp(60px, 20vw, 100px); 
+      height: clamp(60px, 20vw, 100px);
+      background: radial-gradient(circle, #fff 10%, #FFD700 60%, transparent 70%);
+      border-radius: 50%;
+      bottom: -150px;
+      left: 50%; transform: translateX(-50%);
+      box-shadow: 0 0 30px #FFD700;
+      transition: bottom 2.5s ease-out;
+      z-index: 1;
+    }
+    .sun.rose { bottom: 60%; }
+
+    .flower-wrapper {
+      position: relative;
+      width: clamp(100px, 30vw, 150px);
+      height: clamp(200px, 60vw, 300px);
+      z-index: 5;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      bottom: -20px;
+    }
+
+    .flower-wrapper.floating {
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float { 50% { transform: translateY(-8px); } }
+
+    .stem {
+      width: 10px; height: 0;
+      background: linear-gradient(90deg, #1b5e20, #4caf50, #1b5e20);
+      border-radius: 10px;
+      transition: height 2s ease-out;
+      position: relative;
+    }
+    .stem.grow { height: clamp(150px, 45vw, 220px); }
+
+    .leaf {
+      position: absolute;
+      width: 0; height: 0;
+      background: linear-gradient(135deg, #4caf50, #2e7d32);
+      border-radius: 0 50% 0 50%;
+      transition: all 1s ease 1.5s;
+    }
+    .stem.grow .leaf { width: clamp(25px, 8vw, 40px); height: clamp(25px, 8vw, 40px); }
+    .leaf.l { left: -25px; top: 40%; transform: rotate(-45deg); }
+    .leaf.r { right: -25px; top: 30%; transform: rotate(45deg) scaleX(-1); }
+
+    .flower-head {
+      position: absolute; top: -50px;
+      width: 0; height: 0;
+      display: flex; justify-content: center; align-items: center;
+      transition: all 0.5s ease;
+    }
+    .flower-head.bloom { width: clamp(80px, 25vw, 120px); height: clamp(80px, 25vw, 120px); }
+
+    .disk {
+      width: clamp(30px, 10vw, 50px); 
+      height: clamp(30px, 10vw, 50px);
+      background: radial-gradient(circle, #5d4037 30%, #3e2723 90%);
+      border-radius: 50%;
+      z-index: 10;
+      transform: scale(0);
+      transition: transform 0.5s ease 2s;
+    }
+    .flower-head.bloom .disk { transform: scale(1); }
+
+    .petal-layer { position: absolute; width: 100%; height: 100%; }
+    .petal {
+      position: absolute; bottom: 50%; left: 50%;
+      width: clamp(15px, 5vw, 22px); 
+      height: clamp(40px, 13vw, 60px);
+      background: linear-gradient(to top, var(--orange), var(--gold));
+      border-radius: 50% 50% 50% 50% / 80% 80% 20% 20%;
+      transform-origin: bottom center;
+      transform: translateX(-50%) rotate(var(--r)) scale(0);
+      transition: transform 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+    }
+    .flower-head.bloom .petal { transform: translateX(-50%) rotate(var(--r)) scale(1); }
+
+    .hint {
+      position: absolute; bottom: 15px;
+      background: rgba(255,255,255,0.3);
+      padding: 6px 12px; border-radius: 15px;
+      color: #004d40; font-size: clamp(0.7rem, 3vw, 0.8rem);
+      backdrop-filter: blur(5px);
+      animation: pulse 2s infinite; z-index: 20;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+
+    /* ---------- 4. BACK FACE - JOURNEY STORY ---------- */
+    .back {
+      transform: rotateY(180deg);
+      background: linear-gradient(to bottom, #E3F2FD 0%, #B3E5FC 30%, #81D4FA 60%, #4FC3F7 100%);
+      position: relative;
+    }
+
+    /* Journey phases */
+    .journey-phase {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+      pointer-events: none;
+    }
+    .journey-phase.active { opacity: 1; pointer-events: auto; }
+
+    /* Phase 1: Field with sunflowers */
+    .phase-field {
+      z-index: 1;
+    }
+
+    .grass-field {
+      position: absolute; bottom: 0; width: 100%; height: 35%;
+      background: linear-gradient(to top, #388E3C, #4CAF50, #66BB6A);
+      overflow: hidden;
+    }
+
+    .field-sunflower {
+      position: absolute;
+      bottom: 35%;
+      transition: all 0.5s ease;
+      transform-origin: bottom center;
+    }
+
+    .sunflower-collected {
+      transform: scale(0);
+      opacity: 0;
+    }
+
+    .man {
+      position: absolute; bottom: 35%;
+      left: -50px;
+      width: clamp(25px, 8vw, 40px); 
+      height: clamp(50px, 15vw, 80px);
+      transition: left 8s linear;
+      z-index: 20;
+    }
+
+    .man-body {
+      width: 100%; height: 100%;
+      position: relative;
+    }
+
+    .man-head {
+      position: absolute; top: -12px; left: 50%;
+      transform: translateX(-50%);
+      width: clamp(12px, 4vw, 20px); 
+      height: clamp(12px, 4vw, 20px);
+      background: #5D4037;
+      border-radius: 50%;
+    }
+
+    .man-torso {
+      position: absolute; top: 5px; left: 50%;
+      transform: translateX(-50%);
+      width: clamp(18px, 6vw, 25px); 
+      height: clamp(25px, 8vw, 40px);
+      background: #37474F;
+      border-radius: 8px;
+    }
+
+    .man-leg {
+      position: absolute; bottom: 0; left: 50%;
+      width: clamp(6px, 2vw, 10px); 
+      height: clamp(25px, 8vw, 40px);
+      background: #263238;
+      transform-origin: top center;
+    }
+
+    .man-leg.left { 
+      transform: translateX(-6px) rotate(20deg);
+      animation: walkLeft 0.5s infinite alternate;
+    }
+
+    .man-leg.right { 
+      transform: translateX(6px) rotate(-20deg);
+      animation: walkRight 0.5s infinite alternate 0.25s;
+    }
+
+    @keyframes walkLeft {
+      0% { transform: translateX(-6px) rotate(20deg); }
+      100% { transform: translateX(-6px) rotate(-20deg); }
+    }
+
+    @keyframes walkRight {
+      0% { transform: translateX(6px) rotate(-20deg); }
+      100% { transform: translateX(6px) rotate(20deg); }
+    }
+
+    .man-arm {
+      position: absolute; top: 12px;
+      width: clamp(5px, 1.5vw, 8px); 
+      height: clamp(20px, 6vw, 30px);
+      background: #263238;
+      transform-origin: top center;
+    }
+
+    .man-arm.left {
+      left: -4px;
+      transform: rotate(45deg);
+    }
+
+    .man-arm.right {
+      right: -4px;
+      transform: rotate(-45deg);
+    }
+
+    .collected-flowers {
+      position: absolute;
+      top: 10px; right: 10px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255,255,255,0.9);
+      padding: 6px 10px;
+      border-radius: 15px;
+      font-size: clamp(0.7rem, 3vw, 0.9rem);
+      font-weight: bold;
+      color: var(--brown);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    .counter {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1rem, 4vw, 1.2rem);
+      color: var(--orange);
+    }
+
+    /* Phase 2: Quote */
+    .phase-quote {
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(to bottom, #FFF8E1 0%, #FFF3E0 100%);
+      padding: 20px;
+    }
+
+    .quote-box {
+      background: rgba(255, 255, 255, 0.95);
+      padding: clamp(15px, 5vw, 25px);
+      border-radius: 15px;
+      text-align: center;
+      max-width: 90%;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      border: 2px solid rgba(255, 215, 0, 0.3);
+      transform: translateY(20px);
+      opacity: 0;
+      transition: all 1s ease;
+    }
+
+    .phase-quote.active .quote-box {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .quote-text {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(0.9rem, 4vw, 1.1rem);
+      color: #5D4037;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .quote-author {
+      font-size: clamp(0.7rem, 3vw, 0.9rem);
+      color: var(--orange);
+      font-weight: bold;
+      display: block;
+    }
+
+    .quote-hint {
+      margin-top: 15px;
+      padding: 8px 12px;
+      background: rgba(255, 215, 0, 0.1);
+      border-radius: 15px;
+      font-size: clamp(0.7rem, 3vw, 0.8rem);
+      color: var(--brown);
+      animation: pulse 2s infinite;
+    }
+
+    /* Phase 3: Bouquet */
+    .phase-bouquet {
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(to bottom, #E3F2FD 0%, #F1F8E9 100%);
+      padding: 15px;
+    }
+
+    .bouquet-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.8rem, 8vw, 2.5rem);
+      color: var(--orange);
+      margin-bottom: 10px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(-20px);
+      transition: all 0.8s ease 0.5s;
+    }
+
+    .phase-bouquet.active .bouquet-title {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .bouquet-container {
+      position: relative;
+      width: 100%;
+      height: 60%;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      margin-bottom: 15px;
+    }
+
+    /* Bouquet vase */
+    .bouquet-vase {
+      position: absolute;
+      bottom: 0;
+      width: clamp(80px, 25vw, 120px);
+      height: clamp(30px, 10vw, 50px);
+      background: linear-gradient(45deg, #FF8C00, #FFD700);
+      border-radius: 10px 10px 20px 20px;
+      z-index: 1;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .bouquet-flowers {
+      position: absolute;
+      bottom: clamp(25px, 8vw, 50px);
+      width: 100%;
+      height: 70%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 3px;
+      z-index: 2;
+    }
+
+    /* Responsive flower grid */
+    .bouquet-flower {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      opacity: 0;
+      transform: translateY(20px) scale(0.8);
+      transition: all 0.5s ease;
+    }
+
+    .bouquet-flower.bloom {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .b-stem {
+      width: clamp(2px, 0.8vw, 3px);
+      height: clamp(30px, 10vw, 50px);
+      background: linear-gradient(to top, #1b5e20, #4caf50);
+      border-radius: 2px;
+    }
+
+    .b-head {
+      position: relative;
+      width: clamp(15px, 5vw, 25px);
+      height: clamp(15px, 5vw, 25px);
+      margin-bottom: -8px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .b-disk {
+      width: 60%;
+      height: 60%;
+      background: radial-gradient(circle at 30% 30%, #5d4037 20%, #3e2723 70%);
+      border-radius: 50%;
+      z-index: 2;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      position: absolute;
+    }
+
+    .b-petal {
+      position: absolute;
+      width: 80%;
+      height: 80%;
+      top: 50%;
+      left: 50%;
+      transform-origin: center center;
+      transform: translate(-50%, -50%);
+    }
+
+    .b-petal span {
+      position: absolute;
+      width: clamp(8px, 2.5vw, 12px);
+      height: clamp(15px, 5vw, 25px);
+      background: linear-gradient(to bottom, #FF8C00, #FFD700, #FF8C00);
+      border-radius: 50% 50% 50% 50% / 80% 80% 20% 20%;
+      top: 0;
+      left: 50%;
+      transform-origin: bottom center;
+      transform: translateX(-50%) rotate(var(--deg));
+      box-shadow: inset 0 -2px 2px rgba(255,140,0,0.3);
+    }
+
+    /* Bouquet hint */
+    .bouquet-hint {
+      background: rgba(255, 215, 0, 0.2);
+      padding: 8px 15px;
+      border-radius: 15px;
+      color: var(--brown);
+      font-size: clamp(0.7rem, 3vw, 0.8rem);
+      text-align: center;
+      margin-top: 10px;
+      animation: pulse 2s infinite;
+      opacity: 0;
+      transition: opacity 0.5s ease 2s;
+    }
+
+    .phase-bouquet.active .bouquet-hint {
+      opacity: 1;
+    }
+
+    @keyframes pulse { 
+      0%, 100% { opacity: 0.7; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.05); }
+    }
+
+    /* Small screen adjustments */
+    @media (max-width: 480px) {
+      .bouquet-flowers {
+        gap: 2px;
+      }
+      
+      .bouquet-flower {
+        flex: 0 0 12%;
+      }
+    }
+
+    @media (min-width: 481px) and (max-width: 768px) {
+      .bouquet-flower {
+        flex: 0 0 10%;
+      }
+    }
+
+    @media (min-width: 769px) {
+      .bouquet-flower {
+        flex: 0 0 8%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="scene">
+  <div class="card" id="card" onclick="interaction()">
+    
+    <div class="card-face front">
+      <h1 class="front-title" id="frontTitle">Happy Birthday!</h1>
+      <div class="sun" id="sun"></div>
+      
+      <div class="flower-wrapper" id="flowerWrapper">
+        <div class="stem" id="stem">
+          <div class="leaf l"></div>
+          <div class="leaf r"></div>
+        </div>
+        <div class="flower-head" id="head">
+          <div class="petal-layer" id="L1"></div>
+          <div class="petal-layer" id="L2"></div>
+          <div class="petal-layer" id="L3"></div>
+          <div class="disk"></div>
+        </div>
+      </div>
+      
+      <div class="hint" id="hint">Tap for a surprise ☀️</div>
+    </div>
+
+    <!-- BACK FACE - Three Phase Journey -->
+    <div class="card-face back">
+      
+      <!-- Phase 1: Walking and Collecting -->
+      <div class="journey-phase phase-field active" id="phaseField">
+        <div style="position:absolute; top:20px; left:20px; opacity:0.6; font-size:clamp(1rem, 4vw, 1.5rem);">☁️</div>
+        <div style="position:absolute; top:50px; right:30px; opacity:0.5; font-size:clamp(1.2rem, 5vw, 2rem);">☁️</div>
+        
+        <div class="collected-flowers" id="collectionCounter">
+          Collected: <span class="counter" id="flowerCount">0</span>/22 🌻
+        </div>
+        
+        <div class="grass-field" id="grassField"></div>
+        
+        <div class="man" id="man">
+          <div class="man-body">
+            <div class="man-head"></div>
+            <div class="man-torso"></div>
+            <div class="man-arm left"></div>
+            <div class="man-arm right"></div>
+            <div class="man-leg left"></div>
+            <div class="man-leg right"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 2: Quote -->
+      <div class="journey-phase phase-quote" id="phaseQuote">
+        <div class="quote-box">
+          <p class="quote-text">
+            "Everything will be alright if<br>we just keep dancing like we're 22."
+          </p>
+          <span class="quote-author">- Taylor Swift</span>
+          <div class="quote-hint" id="quoteHint">Your bouquet is ready! Tap to see it 🌻</div>
+        </div>
+      </div>
+
+      <!-- Phase 3: Bouquet -->
+      <div class="journey-phase phase-bouquet" id="phaseBouquet">
+        <h2 class="bouquet-title">Happy Birthday Miss Dave</h2>
+        
+        <div class="bouquet-container">
+          <div class="bouquet-vase"></div>
+          <div class="bouquet-flowers" id="bouquetFlowers"></div>
+        </div>
+        
+        <div class="bouquet-hint" id="bouquetHint">Regards Hiren</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  const els = {
+    card: document.getElementById('card'),
+    sun: document.getElementById('sun'),
+    stem: document.getElementById('stem'),
+    head: document.getElementById('head'),
+    wrap: document.getElementById('flowerWrapper'),
+    title: document.getElementById('frontTitle'),
+    hint: document.getElementById('hint'),
+    
+    // Back face elements
+    phaseField: document.getElementById('phaseField'),
+    phaseQuote: document.getElementById('phaseQuote'),
+    phaseBouquet: document.getElementById('phaseBouquet'),
+    grassField: document.getElementById('grassField'),
+    man: document.getElementById('man'),
+    collectionCounter: document.getElementById('collectionCounter'),
+    flowerCount: document.getElementById('flowerCount'),
+    quoteHint: document.getElementById('quoteHint'),
+    bouquetFlowers: document.getElementById('bouquetFlowers'),
+    bouquetHint: document.getElementById('bouquetHint'),
+    
+    layers: [document.getElementById('L1'), document.getElementById('L2'), document.getElementById('L3')]
+  };
+
+  let step = 0;
+  let collectedFlowers = 0;
+  let sunflowers = [];
+  let isQuoteRead = false;
+
+  /* --- SETUP FUNCTIONS --- */
+  function buildFrontFlower() {
+    const counts = [10, 10, 8];
+    counts.forEach((count, layerIdx) => {
+      for(let i=0; i<count; i++){
+        const p = document.createElement('div');
+        p.className = 'petal';
+        const r = (360/count)*i + (layerIdx*15);
+        p.style.setProperty('--r', r+'deg');
+        p.style.transitionDelay = (2.2 + (i*0.05) + (layerIdx*0.1)) + 's';
+        if(layerIdx===0) p.style.filter = "brightness(0.9)";
+        if(layerIdx===2) p.style.filter = "brightness(1.1)";
+        els.layers[layerIdx].appendChild(p);
+      }
+    });
+  }
+
+  function createFieldSunflower(x, index) {
+    const sunflower = document.createElement('div');
+    sunflower.className = 'field-sunflower';
+    sunflower.dataset.index = index;
+    sunflower.style.left = `${x}%`;
+    
+    // Create sunflower structure
+    const head = document.createElement('div');
+    head.style.width = 'clamp(12px, 4vw, 20px)';
+    head.style.height = 'clamp(12px, 4vw, 20px)';
+    head.style.position = 'relative';
+    head.style.background = 'radial-gradient(circle, #5d4037 30%, #3e2723 70%)';
+    head.style.borderRadius = '50%';
+    head.style.zIndex = '2';
+    head.style.margin = '0 auto';
+    
+    // Add petals
+    for(let i=0; i<8; i++) {
+      const petal = document.createElement('div');
+      petal.style.position = 'absolute';
+      petal.style.top = '50%';
+      petal.style.left = '50%';
+      petal.style.width = 'clamp(2px, 0.8vw, 3px)';
+      petal.style.height = 'clamp(6px, 2vw, 10px)';
+      petal.style.background = 'linear-gradient(to top, #FF8C00, #FFD700)';
+      petal.style.borderRadius = '50%';
+      petal.style.transformOrigin = 'top center';
+      petal.style.transform = `translate(-50%, 0) rotate(${i*45}deg)`;
+      petal.style.zIndex = '1';
+      head.appendChild(petal);
+    }
+    
+    const stem = document.createElement('div');
+    stem.style.width = 'clamp(1px, 0.4vw, 2px)';
+    stem.style.height = 'clamp(20px, 7vw, 30px)';
+    stem.style.background = 'linear-gradient(to top, #1b5e20, #4caf50)';
+    stem.style.margin = '0 auto';
+    stem.style.position = 'relative';
+    
+    sunflower.appendChild(head);
+    sunflower.appendChild(stem);
+    
+    return sunflower;
+  }
+
+  function setupField() {
+    // Create 22 sunflowers at positions
+    for(let i=0; i<22; i++) {
+      const x = 8 + (i * 4); // Spread them across the field
+      const sunflower = createFieldSunflower(x, i);
+      els.grassField.appendChild(sunflower);
+      sunflowers.push({
+        element: sunflower,
+        collected: false,
+        x: x
+      });
+    }
+  }
+
+  function collectFlower(index) {
+    if(sunflowers[index].collected) return;
+    
+    sunflowers[index].collected = true;
+    sunflowers[index].element.classList.add('sunflower-collected');
+    collectedFlowers++;
+    els.flowerCount.textContent = collectedFlowers;
+    
+    // Add collection effect
+    els.collectionCounter.style.transform = 'scale(1.1)';
+    setTimeout(() => els.collectionCounter.style.transform = 'scale(1)', 200);
+    
+    if(collectedFlowers === 22) {
+      setTimeout(() => startQuotePhase(), 1000);
+    }
+  }
+
+  function startQuotePhase() {
+    els.phaseField.classList.remove('active');
+    els.phaseQuote.classList.add('active');
+    
+    // After 3 seconds, show hint to continue
+    setTimeout(() => {
+      isQuoteRead = true;
+      els.quoteHint.style.opacity = '1';
+    }, 3000);
+  }
+
+  function createBouquetFlower(index) {
+    const flower = document.createElement('div');
+    flower.className = 'bouquet-flower';
+    flower.id = `b-flower-${index}`;
+    
+    // Create stem
+    const stem = document.createElement('div');
+    stem.className = 'b-stem';
+    
+    // Create flower head
+    const head = document.createElement('div');
+    head.className = 'b-head';
+    
+    const disk = document.createElement('div');
+    disk.className = 'b-disk';
+    
+    const petalContainer = document.createElement('div');
+    petalContainer.className = 'b-petal';
+    
+    // Add 8 petals
+    for(let i=0; i<8; i++) {
+      const petal = document.createElement('span');
+      petal.style.setProperty('--deg', `${i*45}deg`);
+      petalContainer.appendChild(petal);
+    }
+    
+    head.appendChild(disk);
+    head.appendChild(petalContainer);
+    
+    flower.appendChild(stem);
+    flower.appendChild(head);
+    
+    return flower;
+  }
+
+  function startBouquetPhase() {
+    els.phaseQuote.classList.remove('active');
+    els.phaseBouquet.classList.add('active');
+    
+    // Clear any existing flowers
+    els.bouquetFlowers.innerHTML = '';
+    
+    // Create 22 sunflowers for bouquet
+    for(let i=0; i<22; i++) {
+      const flower = createBouquetFlower(i);
+      els.bouquetFlowers.appendChild(flower);
+      
+      // Bloom flowers one by one with delay
+      setTimeout(() => {
+        flower.classList.add('bloom');
+      }, i * 100);
+    }
+  }
+
+  /* --- MAIN INTERACTION --- */
+  function interaction() {
+    if(step === 0) {
+      // Step 1: Sunrise & Bloom
+      step = 1;
+      document.body.classList.add('morning');
+      els.sun.classList.add('rose');
+      els.hint.innerText = "It's growing... 🌱";
+
+      setTimeout(() => els.stem.classList.add('grow'), 500);
+      
+      setTimeout(() => {
+        els.head.classList.add('bloom');
+        els.title.classList.add('show');
+        els.hint.innerText = "Tap to open! 💌";
+        els.hint.style.background = "#FF8C00";
+        els.hint.style.color = "#fff";
+        step = 2;
+        setTimeout(() => els.wrap.classList.add('floating'), 3000);
+      }, 2500);
+
+    } else if(step === 2) {
+      // Step 2: Flip & Start Journey
+      step = 3;
+      els.hint.style.display = 'none';
+      els.card.classList.add('flipped');
+      
+      setupField();
+      
+      // Start man walking
+      setTimeout(() => {
+        els.man.style.left = '100%';
+        
+        // Check for flower collection during walk
+        const walkDuration = 8000;
+        const checkInterval = 100;
+        const steps = walkDuration / checkInterval;
+        let currentStep = 0;
+        
+        const collectionChecker = setInterval(() => {
+          const manPos = (currentStep / steps) * 100;
+          
+          // Check each sunflower
+          sunflowers.forEach((sunflower, index) => {
+            if(!sunflower.collected && Math.abs(sunflower.x - manPos) < 3) {
+              collectFlower(index);
+            }
+          });
+          
+          currentStep++;
+          if(currentStep >= steps) {
+            clearInterval(collectionChecker);
+          }
+        }, checkInterval);
+      }, 500);
+      
+    } else if(step === 3 && isQuoteRead) {
+      // Step 3: Quote read, show bouquet
+      startBouquetPhase();
+      step = 4;
+    }
+  }
+
+  buildFrontFlower();
+</script>
+</body>
+</html>
