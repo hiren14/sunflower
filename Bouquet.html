@@ -1,467 +1,547 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>22 Sunflower Bouquet</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>23 Sunflowers 🌻</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
 
-        body {
-            background: linear-gradient(135deg, #87CEEB 0%, #E0F7FA 100%);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            padding: 20px;
-        }
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
-        .bouquet-container {
-            position: relative;
-            width: min(90vw, 600px);
-            height: min(80vh, 700px);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-end;
-        }
+    :root {
+      --gold:   #FFD060;
+      --amber:  #FF9500;
+      --rust:   #C94A00;
+      --dark:   #100500;
+      --mid:    #2A0E00;
+      --green:  #2E6B1A;
+    }
 
-        /* Bouquet Vase */
-        .vase {
-            width: 120px;
-            height: 80px;
-            background: linear-gradient(45deg, #7B1FA2, #9C27B0, #E1BEE7);
-            border-radius: 10px 10px 20px 20px;
-            position: relative;
-            z-index: 5;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-            margin-bottom: 20px;
-            overflow: hidden;
-        }
+    html, body {
+      width: 100%; min-height: 100%;
+      overflow-x: hidden;
+      background: var(--dark);
+    }
 
-        .vase::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 30px;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
-        }
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100dvh;
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 24px);
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 0%, #3d1400 0%, transparent 70%),
+        radial-gradient(ellipse 60% 40% at 20% 100%, #1a0800 0%, transparent 60%),
+        linear-gradient(170deg, #1e0800 0%, #0d0300 60%, #050100 100%);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
 
-        /* Number 22 Display */
-        .number-display {
-            position: absolute;
-            top: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 3.5rem;
-            font-weight: bold;
-            color: #FF8C00;
-            text-shadow: 3px 3px 0 #FFD700, 6px 6px 0 rgba(0,0,0,0.1);
-            z-index: 10;
-            font-family: 'Dancing Script', cursive;
-            background: rgba(255, 255, 255, 0.8);
-            padding: 10px 30px;
-            border-radius: 50px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
+    /* ── Subtle grain overlay ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0; opacity: 0.6;
+    }
 
-        /* Bouquet Stems */
-        .stems-container {
-            position: absolute;
-            bottom: 80px;
-            width: 150px;
-            height: 250px;
-            z-index: 2;
-            display: flex;
-            justify-content: center;
-        }
+    /* ── Header ── */
+    .header {
+      position: relative; z-index: 10;
+      text-align: center;
+      padding: clamp(20px, 5vw, 36px) 16px clamp(4px, 2vw, 10px);
+    }
+    .num {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(4rem, 22vw, 7rem);
+      line-height: 1;
+      color: var(--gold);
+      text-shadow:
+        0 0 40px rgba(255,210,60,0.55),
+        0 0 80px rgba(255,150,0,0.25),
+        2px 4px 0 #6b2a00;
+      letter-spacing: -1px;
+    }
+    .tagline {
+      font-size: clamp(0.65rem, 3.2vw, 0.9rem);
+      color: rgba(255,200,110,0.65);
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      margin-top: 2px;
+    }
 
-        .stem {
-            width: 6px;
-            height: 200px;
-            background: linear-gradient(to right, #1b5e20, #4caf50, #1b5e20);
-            margin: 0 2px;
-            border-radius: 3px;
-            position: relative;
-            transform-origin: bottom center;
-        }
+    /* ── Stage ── */
+    .stage-wrap {
+      position: relative; z-index: 5;
+      width: 100%;
+      max-width: 440px;
+      padding: 0 6px;
+    }
 
-        /* Sunflower Base Styles */
-        .sunflower {
-            position: absolute;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            transition: transform 0.3s ease;
-            z-index: 3;
-        }
+    #stage {
+      position: relative;
+      width: 100%;
+      /* height set by JS */
+    }
 
-        .sunflower:hover {
-            transform: scale(1.2) rotate(5deg);
-            z-index: 20;
-        }
+    #stemsSvg {
+      position: absolute; top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      overflow: visible;
+    }
 
-        .flower-head {
-            position: relative;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
+    /* ── Vase ── */
+    .vase-group {
+      position: absolute;
+      bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .vase-rim {
+      width: clamp(48px, 16vw, 68px);
+      height: clamp(9px, 3vw, 14px);
+      background: linear-gradient(to bottom, #B8651A, #7A3A08);
+      border-radius: 6px 6px 0 0;
+      box-shadow: 0 -2px 8px rgba(0,0,0,0.4);
+    }
+    .vase-body {
+      width: clamp(52px, 18vw, 76px);
+      height: clamp(44px, 14vw, 64px);
+      background:
+        linear-gradient(160deg,
+          #C26B25 0%, #8B3D0A 30%,
+          #5A2206 65%, #30100200 100%);
+      border-radius: 5px 5px 20px 20px;
+      position: relative; overflow: hidden;
+      box-shadow:
+        5px 10px 28px rgba(0,0,0,0.7),
+        inset 3px 2px 12px rgba(255,180,80,0.18),
+        inset -2px -2px 8px rgba(0,0,0,0.4);
+    }
+    .vase-body::before {
+      content: '';
+      position: absolute; top: 8%; left: 12%; width: 18%; height: 70%;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.22), transparent);
+      border-radius: 50%;
+    }
+    .vase-body::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 40%;
+      background: linear-gradient(to top, rgba(0,0,0,0.35), transparent);
+    }
 
-        .disk {
-            width: 35px;
-            height: 35px;
-            background: radial-gradient(circle at 30% 30%, #5d4037 20%, #3e2723 70%);
-            border-radius: 50%;
-            z-index: 2;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-            position: relative;
-        }
+    /* ── Flowers ── */
+    .flower {
+      position: absolute;
+      transform: translate(-50%, -50%) scale(0) rotate(-15deg);
+      transform-origin: center center;
+      transition:
+        transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1),
+        filter 0.3s ease;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      will-change: transform;
+    }
+    .flower.bloom {
+      transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    }
+    .flower.sway {
+      animation: sway 3s ease-in-out infinite;
+    }
+    @keyframes sway {
+      0%, 100% { transform: translate(-50%,-50%) scale(1) rotate(-2.5deg); }
+      50%       { transform: translate(-50%,-50%) scale(1) rotate(2.5deg);  }
+    }
+    .flower svg { display: block; overflow: visible; }
 
-        .disk::after {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 15px;
-            height: 15px;
-            background: #000;
-            border-radius: 50%;
-            opacity: 0.3;
-        }
+    /* ── Controls ── */
+    .controls {
+      position: relative; z-index: 10;
+      display: flex; gap: 10px; flex-wrap: wrap;
+      justify-content: center;
+      padding: 14px 16px 6px;
+      max-width: 440px; width: 100%;
+    }
+    .btn {
+      padding: 12px 22px;
+      border: none; border-radius: 50px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(0.8rem, 3.8vw, 1rem);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn:active { transform: scale(0.92) !important; }
+    .btn-bloom {
+      background: linear-gradient(135deg, #FF9200, #FFD050);
+      color: #1a0800;
+      box-shadow: 0 4px 18px rgba(255,150,0,0.4), 0 1px 0 rgba(255,255,255,0.15) inset;
+    }
+    .btn-bloom:hover { filter: brightness(1.1); transform: translateY(-1px); box-shadow: 0 6px 24px rgba(255,150,0,0.5); }
+    .btn-reset {
+      background: rgba(255,255,255,0.06);
+      color: rgba(255,210,130,0.85);
+      border: 1px solid rgba(255,200,100,0.2);
+    }
+    .btn-reset:hover { background: rgba(255,255,255,0.10); }
+    .btn-msg {
+      background: linear-gradient(135deg, #9A003A, #E5185E);
+      color: white;
+      box-shadow: 0 4px 18px rgba(200,0,80,0.38);
+    }
+    .btn-msg:hover { filter: brightness(1.1); transform: translateY(-1px); }
 
-        .petal-layer {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-        }
+    /* ── Message ── */
+    #msgWrap {
+      position: relative; z-index: 10;
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+      width: calc(100% - 32px); max-width: 408px;
+      margin: 0 16px;
+    }
+    .msg-card {
+      margin-top: 6px; margin-bottom: 4px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,215,60,0.18);
+      border-radius: 18px;
+      padding: 24px 22px;
+      text-align: center;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .msg-emoji { font-size: 2rem; display: block; margin-bottom: 14px; }
+    .msg-text {
+      color: rgba(255, 218, 150, 0.9);
+      font-size: clamp(0.95rem, 4vw, 1.1rem);
+      line-height: 1.9;
+      font-style: italic;
+    }
+    .msg-sig {
+      display: block;
+      margin-top: 16px;
+      color: rgba(255,200,100,0.55);
+      font-size: clamp(0.8rem, 3vw, 0.9rem);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-style: normal;
+      font-weight: 600;
+    }
 
-        .petal {
-            position: absolute;
-            width: 25px;
-            height: 50px;
-            background: linear-gradient(to bottom, #FF8C00, #FFD700, #FF8C00);
-            border-radius: 50% 50% 50% 50% / 80% 80% 20% 20%;
-            transform-origin: bottom center;
-            box-shadow: 
-                inset 0 -5px 5px rgba(255,140,0,0.3),
-                0 2px 3px rgba(0,0,0,0.1);
-        }
+    /* ── Sparks ── */
+    .spark {
+      position: fixed; pointer-events: none;
+      font-size: clamp(0.9rem, 3vw, 1.2rem);
+      z-index: 999; line-height: 1;
+      animation: sparkFly 0.85s ease-out forwards;
+    }
+    @keyframes sparkFly {
+      from { opacity: 1; transform: translate(0, 0) scale(1); }
+      to   { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.2); }
+    }
 
-        /* Leaf */
-        .leaf {
-            position: absolute;
-            width: 25px;
-            height: 40px;
-            background: linear-gradient(135deg, #4caf50 30%, #2e7d32 100%);
-            border-radius: 0 50% 50% 0;
-            transform-origin: left center;
-            z-index: 1;
-        }
-
-        /* Controls */
-        .controls {
-            margin-top: 30px;
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        button {
-            background: linear-gradient(45deg, #FF8C00, #FFD700);
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 25px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: transform 0.3s, box-shadow 0.3s;
-            box-shadow: 0 4px 8px rgba(255,140,0,0.3);
-        }
-
-        button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 12px rgba(255,140,0,0.4);
-        }
-
-        /* Info Display */
-        .info {
-            background: rgba(255, 255, 255, 0.9);
-            padding: 15px;
-            border-radius: 15px;
-            margin-top: 20px;
-            text-align: center;
-            max-width: 400px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
-
-        .info h3 {
-            color: #3E2723;
-            margin-bottom: 10px;
-            font-size: 1.2rem;
-        }
-
-        .counter {
-            font-size: 1.5rem;
-            color: #FF8C00;
-            font-weight: bold;
-            margin: 10px 0;
-        }
-
-        /* Arrangement Controls */
-        .arrangement-controls {
-            display: flex;
-            gap: 5px;
-            margin-bottom: 10px;
-            margin-top: 50px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .arrangement-btn {
-            background: linear-gradient(45deg, #4CAF50, #8BC34A);
-            margin-top: auto;
-            margin-bottom: 10px;
-            font-size: 0.9rem;
-            padding: 8px 15px;
-        }
-
-        /* Animation for the bouquet entrance */
-        @keyframes bloom {
-            0% { transform: scale(0) rotate(0deg); }
-            100% { transform: scale(1) rotate(360deg); }
-        }
-
-        .sunflower {
-            animation: bloom 0.8s ease-out forwards;
-            opacity: 0;
-        }
-    </style>
+    /* ── Petal hover glow ── */
+    .flower:hover {
+      filter: drop-shadow(0 0 8px rgba(255,215,0,0.55)) brightness(1.15);
+      z-index: 100 !important;
+    }
+  </style>
 </head>
 <body>
-    <div class="bouquet-container">
-        <div class="number-display">22</div>
-        
-        <div class="stems-container" id="stemsContainer"></div>
-        
-        <div class="sunflowers-container" id="sunflowersContainer"></div>
-        
-        <div class="vase"></div>
-        
-        <div class="info">
-            <h3>Sunflower Bouquet of 22</h3>
-            <div class="counter">Flowers: <span id="flowerCount">22</span></div>
-            <p>Each sunflower is fully visible and interactive!</p>
-            
-            <div class="arrangement-controls">
-                <button class="arrangement-btn" onclick="arrangeCircle()">Circle Arrangement</button>
-                <button class="arrangement-btn" onclick="arrangeCascade()">Cascade Arrangement</button>
-                <button class="arrangement-btn" onclick="arrangeFan()">Fan Arrangement</button>
-            </div>
-        </div>
-        
-        <div class="controls">
-            <button onclick="bloomAll()">Bloom All Flowers</button>
-            <button onclick="addLeaves()">Add Leaves</button>
-            <button onclick="resetBouquet()">Reset Bouquet</button>
-        </div>
-    </div>
 
-    <script>
-        const sunflowersContainer = document.getElementById('sunflowersContainer');
-        const stemsContainer = document.getElementById('stemsContainer');
-        const flowerCountElement = document.getElementById('flowerCount');
-        
-        const TOTAL_FLOWERS = 22;
-        let currentArrangement = 'circle';
-        
-        // Sunflower data for different arrangements
-        const arrangements = {
-            circle: {
-                radius: 180,
-                centerX: 300,
-                centerY: 250,
-                getPosition: (i) => {
-                    const angle = (i / TOTAL_FLOWERS) * Math.PI * 2;
-                    const x = arrangements.circle.centerX + arrangements.circle.radius * Math.cos(angle);
-                    const y = arrangements.circle.centerY + arrangements.circle.radius * Math.sin(angle) * 0.6;
-                    return { x, y, scale: 0.8 + Math.random() * 0.4 };
-                }
-            },
-            cascade: {
-                getPosition: (i) => {
-                    const row = Math.floor(i / 5);
-                    const col = i % 5;
-                    const x = 200 + col * 50 + (row % 2) * 25;
-                    const y = 150 + row * 60;
-                    return { x, y, scale: 0.7 + (row * 0.1) };
-                }
-            },
-            fan: {
-                getPosition: (i) => {
-                    const angle = -30 + (i / (TOTAL_FLOWERS - 1)) * 60;
-                    const radius = 150 + (i % 3) * 40;
-                    const rad = angle * Math.PI / 180;
-                    const x = 300 + radius * Math.cos(rad);
-                    const y = 350 - radius * Math.sin(rad) * 0.5;
-                    return { x, y, scale: 0.8 + (i % 5) * 0.05 };
-                }
-            }
-        };
-        
-        // Create a single sunflower
-        function createSunflower(id, x, y, scale = 1) {
-            const sunflower = document.createElement('div');
-            sunflower.className = 'sunflower';
-            sunflower.id = `sunflower-${id}`;
-            sunflower.style.left = `${x}px`;
-            sunflower.style.top = `${y}px`;
-            sunflower.style.transform = `scale(${scale})`;
-            sunflower.style.animationDelay = `${id * 0.1}s`;
-            sunflower.style.opacity = '1';
-            
-            // Create petals (2 layers)
-            let petalsHTML = '';
-            for(let layer = 0; layer < 2; layer++) {
-                petalsHTML += `<div class="petal-layer" id="layer-${id}-${layer}">`;
-                const petalCount = layer === 0 ? 12 : 8;
-                for(let i = 0; i < petalCount; i++) {
-                    const rotation = (360 / petalCount) * i + (layer * 15);
-                    petalsHTML += `<div class="petal" style="transform: rotate(${rotation}deg) translateY(-35px) scale(${layer === 0 ? 1 : 0.8})"></div>`;
-                }
-                petalsHTML += '</div>';
-            }
-            
-            sunflower.innerHTML = `
-                <div class="flower-head">
-                    ${petalsHTML}
-                    <div class="disk"></div>
-                </div>
-            `;
-            
-            return sunflower;
-        }
-        
-        // Create stem for a sunflower
-        function createStem(id, x, y, height = 200) {
-            const stem = document.createElement('div');
-            stem.className = 'stem';
-            stem.id = `stem-${id}`;
-            stem.style.height = `${height}px`;
-            stem.style.transform = `translateX(${x}px) rotate(${Math.random() * 10 - 5}deg)`;
-            
-            // Add leaves to some stems
-            if(id % 4 === 0) {
-                const leaf1 = document.createElement('div');
-                leaf1.className = 'leaf';
-                leaf1.style.left = '5px';
-                leaf1.style.top = '60px';
-                leaf1.style.transform = 'rotate(-45deg)';
-                stem.appendChild(leaf1);
-                
-                const leaf2 = document.createElement('div');
-                leaf2.className = 'leaf';
-                leaf2.style.right = '5px';
-                leaf2.style.top = '100px';
-                leaf2.style.transform = 'rotate(45deg) scaleX(-1)';
-                stem.appendChild(leaf2);
-            }
-            
-            return stem;
-        }
-        
-        // Create the entire bouquet
-        function createBouquet(arrangementType = 'circle') {
-            currentArrangement = arrangementType;
-            
-            // Clear existing flowers
-            sunflowersContainer.innerHTML = '';
-            stemsContainer.innerHTML = '';
-            
-            const arrangement = arrangements[arrangementType];
-            
-            // Create 22 sunflowers
-            for(let i = 0; i < TOTAL_FLOWERS; i++) {
-                const pos = arrangement.getPosition(i);
-                
-                // Create stem
-                const stem = createStem(i, 0, 0, 150 + Math.random() * 100);
-                stemsContainer.appendChild(stem);
-                
-                // Create sunflower
-                const sunflower = createSunflower(i, pos.x, pos.y, pos.scale);
-                sunflowersContainer.appendChild(sunflower);
-            }
-            
-            flowerCountElement.textContent = TOTAL_FLOWERS;
-        }
-        
-        // Arrangement functions
-        function arrangeCircle() {
-            createBouquet('circle');
-        }
-        
-        function arrangeCascade() {
-            createBouquet('cascade');
-        }
-        
-        function arrangeFan() {
-            createBouquet('fan');
-        }
-        
-        // Interactive functions
-        function bloomAll() {
-            const flowers = document.querySelectorAll('.sunflower');
-            flowers.forEach((flower, index) => {
-                setTimeout(() => {
-                    flower.style.animation = 'bloom 0.5s ease-out forwards';
-                    flower.style.transform += ' rotate(15deg)';
-                }, index * 100);
-            });
-        }
-        
-        function addLeaves() {
-            const stems = document.querySelectorAll('.stem');
-            stems.forEach((stem, index) => {
-                if(index % 4 !== 0) {
-                    const leaf = document.createElement('div');
-                    leaf.className = 'leaf';
-                    leaf.style.left = '3px';
-                    leaf.style.top = `${70 + (index * 5)}px`;
-                    leaf.style.transform = 'rotate(-30deg)';
-                    stem.appendChild(leaf);
-                }
-            });
-        }
-        
-        function resetBouquet() {
-            createBouquet(currentArrangement);
-        }
-        
-        // Initialize the bouquet
-        createBouquet();
-        
-        // Add interactivity to individual flowers
-        document.addEventListener('DOMContentLoaded', () => {
-            setTimeout(() => {
-                document.querySelectorAll('.sunflower').forEach(flower => {
-                    flower.addEventListener('click', function() {
-                        this.style.transform += ' rotate(180deg)';
-                        this.style.zIndex = '100';
-                    });
-                });
-            }, 1000);
-        });
-    </script>
+<!-- Shared SVG gradient defs — referenced by all flower SVGs -->
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <defs>
+    <linearGradient id="pOuter" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%"   stop-color="#C94A00"/>
+      <stop offset="40%"  stop-color="#FF8C00"/>
+      <stop offset="100%" stop-color="#FFE060"/>
+    </linearGradient>
+    <linearGradient id="pInner" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%"   stop-color="#A33500"/>
+      <stop offset="100%" stop-color="#FFBA4A"/>
+    </linearGradient>
+    <radialGradient id="diskG" cx="32%" cy="28%" r="65%">
+      <stop offset="0%"   stop-color="#6D4C41"/>
+      <stop offset="50%"  stop-color="#3E2723"/>
+      <stop offset="100%" stop-color="#100500"/>
+    </radialGradient>
+    <radialGradient id="diskS" cx="28%" cy="22%" r="55%">
+      <stop offset="0%"   stop-color="rgba(255,255,255,0.22)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+    </radialGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+</svg>
+<!-- 
+<header class="header">
+  <div class="num">23</div>
+  <div class="tagline">Sunflowers just for you</div>
+</header> -->
+
+<main class="stage-wrap">
+  <div id="stage">
+    <svg id="stemsSvg" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="vase-group" id="vaseGroup">
+      <div class="vase-rim"></div>
+      <div class="vase-body"></div>
+    </div>
+  </div>
+</main>
+
+<div class="controls">
+  <button class="btn btn-bloom" onclick="bloomAll()">🌻 Bloom All</button>
+  <button class="btn btn-reset" onclick="resetAll()">↺ Reset</button>
+  <!-- <button class="btn btn-msg"   onclick="toggleMsg()">💌 For You</button> -->
+</div>
+
+<div id="msgWrap">
+  <div class="msg-card">
+    <span class="msg-emoji">🌻 💛 🌸</span>
+    <p class="msg-text">
+      Every single sunflower in this bouquet<br>
+      is a moment you made me smile.<br><br>
+      23 flowers — 23 beautiful reasons<br>
+      I'm so glad you're in this world.<br><br>
+      Happy Birthday, my sunshine. ✨
+    </p>
+    <span class="msg-sig">with love &amp; golden light</span>
+  </div>
+</div>
+
+<script>
+  const TOTAL = 23;
+  const stage    = document.getElementById('stage');
+  const stemsSvg = document.getElementById('stemsSvg');
+
+  let flowers   = [];
+  let positions = [];
+  let vx = 0, vy = 0, fsize = 28;
+  let msgOpen = false;
+
+  /* ─── Layout: compute stage height + vase anchor ─── */
+  function layout() {
+    const W = stage.offsetWidth;
+    const H = Math.round(W * 1.48);
+    stage.style.height = H + 'px';
+
+    const vg = document.getElementById('vaseGroup');
+    // Let DOM paint so we can read vaseGroup height
+    const vaseH = vg.offsetHeight || Math.round(W * 0.17);
+
+    vx = W * 0.5;
+    vy = H - vaseH;                    // top of vase = stem anchor
+    fsize = Math.max(14, Math.round(W * 0.115));
+  }
+
+  /* ─── Fan arrangement: 3 layers = 5 + 9 + 9 = 23 ─── */
+  function computePositions() {
+    const layers = [
+      { n: 5, r: stage.offsetHeight * 0.44, spread: 62 },
+      { n: 9, r: stage.offsetHeight * 0.58, spread: 78 },
+      { n: 9, r: stage.offsetHeight * 0.70, spread: 87 },
+    ];
+    const pts = [];
+    for (const { n, r, spread } of layers) {
+      for (let i = 0; i < n; i++) {
+        const t   = n === 1 ? 0.5 : i / (n - 1);
+        const deg = -90 - spread / 2 + spread * t;
+        const rad = deg * Math.PI / 180;
+        pts.push({ x: vx + r * Math.cos(rad), y: vy + r * Math.sin(rad) });
+      }
+    }
+    return pts;
+  }
+
+  /* ─── Sunflower SVG ─── */
+  function makeSVG(s) {
+    const dr  = s * 0.30;   // disk radius
+    const pw  = s * 0.20;   // petal half-width (rx)
+    const ph  = s * 0.44;   // petal length (ry)
+    const pr  = s * 0.32;   // petal stand-off radius
+
+    let petals = '';
+    // Outer 13 petals
+    for (let i = 0; i < 13; i++) {
+      const a = (360 / 13) * i;
+      petals += `<ellipse cx="0" cy="${-(pr + ph)}" rx="${pw}" ry="${ph}"
+        fill="url(#pOuter)" opacity=".97"
+        transform="rotate(${a.toFixed(2)})"/>`;
+    }
+    // Inner 8 shorter petals (offset 13.8°)
+    for (let i = 0; i < 8; i++) {
+      const a = (360 / 8) * i + 13.8;
+      petals += `<ellipse cx="0" cy="${-(pr * .72 + ph * .70)}" rx="${pw * .75}" ry="${ph * .70}"
+        fill="url(#pInner)" opacity=".80"
+        transform="rotate(${a.toFixed(2)})"/>`;
+    }
+
+    const vb = s * 1.7;
+    return `<svg width="${vb * 2}" height="${vb * 2}"
+        viewBox="${-vb} ${-vb} ${vb * 2} ${vb * 2}"
+        style="overflow:visible;display:block">
+      ${petals}
+      <circle r="${dr}" fill="url(#diskG)"/>
+      <circle r="${dr}" fill="url(#diskS)"/>
+      <!-- Seed cluster dots -->
+      ${seedDots(dr)}
+    </svg>`;
+  }
+
+  function seedDots(dr) {
+    const count = 14, r = dr * 0.12;
+    let d = '';
+    for (let i = 0; i < count; i++) {
+      const a   = (360 / count) * i * Math.PI / 180;
+      const off = dr * 0.48;
+      d += `<circle cx="${(off * Math.cos(a)).toFixed(2)}" cy="${(off * Math.sin(a)).toFixed(2)}"
+              r="${r.toFixed(2)}" fill="rgba(0,0,0,0.35)"/>`;
+    }
+    // Centre dot
+    d += `<circle cx="0" cy="0" r="${(r * 1.3).toFixed(2)}" fill="rgba(0,0,0,0.4)"/>`;
+    return d;
+  }
+
+  /* ─── Draw stems (SVG curved paths + leaves) ─── */
+  function drawStems() {
+    stemsSvg.innerHTML = '';
+    const sw = Math.max(1.5, fsize * 0.075);
+
+    positions.forEach((p, i) => {
+      // Bezier control point: arc naturally toward center
+      const bias = (p.x - vx) * 0.15;
+      const cx   = (vx + p.x) * 0.5 - bias;
+      const cy   = vy * 0.55 + p.y * 0.45;
+
+      // Stem path
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', `M${vx.toFixed(1)},${vy.toFixed(1)} Q${cx.toFixed(1)},${cy.toFixed(1)} ${p.x.toFixed(1)},${p.y.toFixed(1)}`);
+      path.setAttribute('stroke', '#2E6B1A');
+      path.setAttribute('stroke-width', sw);
+      path.setAttribute('fill', 'none');
+      path.setAttribute('stroke-linecap', 'round');
+      path.setAttribute('opacity', '0.88');
+      stemsSvg.appendChild(path);
+
+      // Leaf on every 3rd stem (alternating sides)
+      if (i % 3 === 1) {
+        const t  = 0.52;
+        const lx = (1-t)*(1-t)*vx + 2*(1-t)*t*cx + t*t*p.x;
+        const ly = (1-t)*(1-t)*vy + 2*(1-t)*t*cy + t*t*p.y;
+        const la = Math.atan2(p.y - vy, p.x - vx) * 180 / Math.PI - 90;
+        const side = (i % 6 === 1) ? 1 : -1;
+        const ls   = fsize * 0.38;
+
+        const leaf = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+        leaf.setAttribute('cx',  (lx + side * ls * 0.9).toFixed(1));
+        leaf.setAttribute('cy',  ly.toFixed(1));
+        leaf.setAttribute('rx',  ls.toFixed(1));
+        leaf.setAttribute('ry',  (ls * 0.45).toFixed(1));
+        leaf.setAttribute('fill', '#3A7D22');
+        leaf.setAttribute('opacity', '0.72');
+        leaf.setAttribute('transform', `rotate(${(la + side * 25).toFixed(1)}, ${lx.toFixed(1)}, ${ly.toFixed(1)})`);
+        stemsSvg.appendChild(leaf);
+      }
+    });
+  }
+
+  /* ─── Build / Rebuild ─── */
+  function build() {
+    stage.querySelectorAll('.flower').forEach(e => e.remove());
+    stemsSvg.innerHTML = '';
+    flowers = [];
+
+    layout();
+    positions = computePositions();
+    drawStems();
+
+    positions.forEach((p, i) => {
+      const el = document.createElement('div');
+      el.className = 'flower';
+      el.style.left    = p.x + 'px';
+      el.style.top     = p.y + 'px';
+      el.style.zIndex  = Math.round(p.y);
+      el.innerHTML = makeSVG(fsize);
+      el.addEventListener('pointerdown', onTap);
+      stage.appendChild(el);
+      flowers.push(el);
+    });
+
+    bloomSequential(85);
+  }
+
+  /* ─── Bloom animations ─── */
+  function bloomSequential(dt = 85) {
+    flowers.forEach((f, i) => {
+      setTimeout(() => f.classList.add('bloom'), i * dt + 60);
+    });
+  }
+
+  function bloomAll() {
+    flowers.forEach((f, i) => {
+      f.classList.remove('bloom', 'sway');
+      void f.offsetWidth; // force reflow
+      setTimeout(() => f.classList.add('bloom', 'sway'), i * 50 + 20);
+    });
+  }
+
+  function resetAll() {
+    flowers.forEach(f => f.classList.remove('bloom', 'sway'));
+    setTimeout(() => bloomSequential(100), 120);
+  }
+
+  /* ─── Message toggle ─── */
+  function toggleMsg() {
+    const wrap = document.getElementById('msgWrap');
+    const card = wrap.querySelector('.msg-card');
+    msgOpen = !msgOpen;
+    if (msgOpen) {
+      wrap.style.maxHeight = (card.scrollHeight + 32) + 'px';
+      setTimeout(() => wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 100);
+    } else {
+      wrap.style.maxHeight = '0';
+    }
+  }
+
+  /* ─── Tap sparks ─── */
+  function onTap(e) {
+    const emojis = ['✨','💛','🌟','🌻','⭐','💫','🌼'];
+    const px = e.clientX ?? (e.touches?.[0]?.clientX ?? innerWidth / 2);
+    const py = e.clientY ?? (e.touches?.[0]?.clientY ?? innerHeight / 2);
+    for (let i = 0; i < 7; i++) {
+      const sp  = document.createElement('div');
+      sp.className = 'spark';
+      sp.textContent = emojis[~~(Math.random() * emojis.length)];
+      sp.style.left = px + 'px';
+      sp.style.top  = py + 'px';
+      sp.style.setProperty('--dx', ((Math.random() - .5) * 130) + 'px');
+      sp.style.setProperty('--dy', (-55 - Math.random() * 95) + 'px');
+      document.body.appendChild(sp);
+      setTimeout(() => sp.remove(), 870);
+    }
+  }
+
+  /* ─── Resize ─── */
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(build, 220);
+  });
+
+  /* ─── Init ─── */
+  // Defer slightly to let fonts + CSS paint first
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(build, 60));
+  } else {
+    setTimeout(build, 60);
+  }
+</script>
 </body>
 </html>
