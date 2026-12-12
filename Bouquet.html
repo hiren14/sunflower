@@ -92,6 +92,20 @@
     .hint { margin-top:22px; color:rgba(255,215,140,.7); font-style:italic; letter-spacing:3px; text-transform:uppercase; font-size:.8rem; animation:blink 1.6s ease-in-out infinite; }
     @keyframes blink { 50%{opacity:.25} }
 
+    .lang { position:fixed; top:calc(env(safe-area-inset-top,0px) + 14px); left:16px; z-index:2100; display:flex; border:1px solid rgba(255,200,100,.3); border-radius:20px; overflow:hidden; background:rgba(20,6,0,.6); backdrop-filter:blur(6px); }
+    .lang button { border:none; background:none; color:rgba(255,210,130,.75); font-family:'Cormorant Garamond',serif; font-weight:600; font-size:.85rem; letter-spacing:1px; padding:9px 14px; cursor:pointer; }
+    .lang button.on { background:linear-gradient(135deg,#FF9200,#FFD050); color:#1a0800; }
+
+    .lang button:focus-visible, .x:focus-visible, .btn:focus-visible, .again:focus-visible, .env:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
+    .lang button { transition:background .25s ease,color .25s ease; }
+    .again { display:block; margin:14px auto 0; opacity:0; pointer-events:none; transition:opacity .8s ease; border:1px solid rgba(29,43,100,.3); background:none; color:#1d2b64; font-family:'Cormorant Garamond',serif; font-weight:600; font-size:.9rem; letter-spacing:1px; padding:8px 18px; border-radius:20px; cursor:pointer; }
+    .again.show { opacity:1; pointer-events:auto; }
+    body.locked { overflow:hidden; touch-action:none; }
+    .sheet { overscroll-behavior:contain; scrollbar-width:none; }
+    .sheet::-webkit-scrollbar { display:none; }
+    .ink { text-wrap:pretty; }
+    @media (prefers-reduced-motion:reduce) { .env,.sheet.on,.seal,.hint { animation:none !important; } .flap,.paper,.envwrap { transition-duration:.01s !important; transition-delay:0s !important; } }
+
     /* letter sheet */
     .sheet { display:none; width:min(88vw,380px); max-height:78dvh; overflow:auto; padding:26px 22px 22px; border-radius:4px; cursor:pointer;
       background:#fffaf0 repeating-linear-gradient(transparent 0 33px,rgba(80,120,200,.2) 33px 34px); background-position:0 27px; box-shadow:0 24px 70px rgba(0,0,0,.75); }
@@ -118,7 +132,7 @@
 
 <header class="header">
   <div class="num">23</div>
-  <div class="tagline">Happy Birthday, Nistha</div>
+  <div class="tagline" id="tagline">Happy Birthday, Nistha</div>
 </header>
 
 <main class="stage-wrap">
@@ -129,21 +143,23 @@
 </main>
 
 <div class="controls">
-  <button class="btn btn-bloom" onclick="bloomAll()">🌻 Bloom All</button>
-  <button class="btn btn-reset" onclick="resetAll()">↺ Reset</button>
-  <button class="btn btn-msg" onclick="openLetter()">💌 For You</button>
+  <button class="btn btn-bloom" id="bBloom" onclick="bloomAll()">🌻 Bloom All</button>
+  <button class="btn btn-reset" id="bReset" onclick="resetAll()">↺ Reset</button>
+  <button class="btn btn-msg" id="bMsg" onclick="openLetter()">💌 For You</button>
 </div>
 
 <!-- ═══ Letter overlay ═══ -->
+<div class="lang" id="lang"><button data-l="en">EN</button><button data-l="fr">FR</button></div>
+
 <div class="ov" id="ov">
-  <button class="x" onclick="closeLetter()" aria-label="Close">✕</button>
+  <button class="x" type="button" onclick="closeLetter()" aria-label="Close">✕</button>
 
   <div class="envwrap" id="envWrap">
-    <div class="env" id="env" onclick="openEnv()">
+    <div class="env" id="env" role="button" tabindex="0" onclick="openEnv()">
       <div class="env-in">
         <div class="paper"></div>
         <div class="front"></div>
-        <div class="to">Miss Nistha Dave</div>
+        <div class="to" id="to">Miss Nistha Dave</div>
         <div class="flap"></div>
       </div>
       <div class="seal" id="seal"></div>
@@ -153,7 +169,8 @@
 
   <div class="sheet" id="sheet" onclick="skipWrite()">
     <div class="ink" id="ink"></div>
-    <div class="sig" id="sig">Warm wishes,<br>Hiren</div>
+    <div class="sig" id="sig"></div>
+    <button class="again" id="again" type="button"></button>
   </div>
 </div>
 
@@ -280,7 +297,9 @@
   }
 
   /* ═══ Letter ═══ */
-  const MSG = `Dear Nistha,
+  const L = {
+    en: { tag:'Happy Birthday, Nistha', bloom:'🌻 Bloom All', reset:'↺ Reset', msg:'💌 For You', hint:'tap to open', to:'Miss Nistha Dave', sig:'Warm wishes,<br>Hiren', title:'23 Sunflowers 🌻', again:'↺ Read again',
+      text:`Dear Nistha,
 
 Happy 23rd Birthday! 🌻
 
@@ -303,7 +322,35 @@ and shadows will fall behind you."
 Wishing you a year full of learning,
 good moments and bright days.
 
-Happy Birthday once again! ✨`;
+Happy Birthday once again! ✨` },
+    fr: { tag:'Joyeux anniversaire, Nistha', bloom:'🌻 Faire éclore', reset:'↺ Recommencer', msg:'💌 Pour toi', hint:'touche pour ouvrir', to:'Mademoiselle Nistha Dave', sig:'Chaleureusement,<br>Hiren', title:'23 Tournesols 🌻', again:'↺ Relire',
+      text:`Chère Nistha,
+
+Joyeux 23e anniversaire ! 🌻
+
+Aujourd'hui tu as 23 ans,
+alors voici 23 tournesols pour toi.
+
+Un tournesol n'attend jamais
+le jour parfait pour briller,
+il se tourne simplement vers la lumière
+et grandit, un jour à la fois.
+
+Puisses-tu grandir de la même façon,
+avec patience dans ton travail,
+du courage dans tes pas
+et un sourire qui reste.
+
+« Garde toujours ton visage tourné vers le soleil,
+et les ombres tomberont derrière toi. »
+
+Je te souhaite une année pleine d'apprentissages,
+de beaux moments et de jours lumineux.
+
+Joyeux anniversaire encore une fois ! ✨` }
+  };
+  let LANG = 'en';
+  const tr = () => L[LANG];
 
   const $ = id => document.getElementById(id);
   const ov = $('ov'), envWrap = $('envWrap'), env = $('env'),
@@ -315,10 +362,10 @@ Happy Birthday once again! ✨`;
 
   function resetLetter() {
     timers.forEach(clearTimeout); timers = [];
-    clearTimeout(typing); clearInterval(counter);
+    clearTimeout(typing); clearInterval(counter); run++;
     env.classList.remove('open'); envWrap.classList.remove('out');
     sheet.classList.remove('on'); ink.textContent = ''; ink.classList.remove('done');
-    sig.classList.remove('show');
+    sig.classList.remove('show'); $('again').classList.remove('show');
     envWrap.style.display = 'none';
     $('hint').style.display = '';
     env.style.animation = 'none'; void env.offsetWidth; env.style.animation = '';
@@ -326,32 +373,66 @@ Happy Birthday once again! ✨`;
 
   function openLetter() {
     resetLetter();
-    ov.classList.add('on');
-    envWrap.style.display = 'flex';
+    ov.classList.add('on'); document.body.classList.add('locked');
+    envWrap.style.display = 'flex'; setTimeout(() => env.focus({ preventScroll: true }), 1200);
   }
 
-  function closeLetter() { resetLetter(); ov.classList.remove('on'); }
+  function closeLetter() { resetLetter(); ov.classList.remove('on'); document.body.classList.remove('locked'); $('bMsg').focus({ preventScroll: true }); }
+  addEventListener('keydown', e => { if (e.key === 'Escape' && ov.classList.contains('on')) closeLetter(); });
+  env.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEnv(); } });
 
   function openEnv() {
     if (env.classList.contains('open')) return;
     env.classList.add('open');
     $('hint').style.display = 'none';
     T(() => envWrap.classList.add('out'), 2200);
-    T(() => { envWrap.style.display = 'none'; sheet.classList.add('on'); write(); }, 2900);
+    T(() => { envWrap.style.display = 'none'; sheet.classList.add('on'); startWrite(); }, 2900);
   }
 
-  function write() {
+  let run = 0;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function startWrite() {
+    clearTimeout(typing);
+    const id = ++run, text = tr().text;
+    ink.classList.remove('done'); ink.textContent = '';
+    sig.classList.remove('show'); $('again').classList.remove('show');
+    sheet.scrollTop = 0;
+    if (reduced) { ink.textContent = text; return finish(); }
     let i = 0;
     (function step() {
-      if (i >= MSG.length) return finish();
-      const c = MSG[i++];
-      ink.textContent = MSG.slice(0, i);
-      sheet.scrollTop = sheet.scrollHeight;
+      if (id !== run) return;
+      if (i >= text.length) return finish();
+      const c = text[i++];
+      ink.textContent = text.slice(0, i);
+      if (sheet.scrollHeight - sheet.scrollTop - sheet.clientHeight < 90) sheet.scrollTop = sheet.scrollHeight;
       typing = setTimeout(step, /[.,!?]/.test(c) ? 280 : c === '\n' ? 170 : 45 + Math.random() * 25);
     })();
   }
-  function finish() { ink.classList.add('done'); sig.classList.add('show'); }
-  function skipWrite() { if (ink.classList.contains('done')) return; clearTimeout(typing); ink.textContent = MSG; finish(); }
+  function finish() {
+    run++; clearTimeout(typing);
+    ink.classList.add('done'); sig.classList.add('show');
+    setTimeout(() => $('again').classList.add('show'), 700);
+  }
+  function skipWrite() { if (ink.classList.contains('done')) return; ink.textContent = tr().text; finish(); }
+  $('again').addEventListener('click', e => { e.stopPropagation(); startWrite(); });
+
+  let langReady = false;
+  function setLang(l) {
+    if (langReady && l === LANG) return;
+    langReady = true; LANG = l; const d = tr();
+    document.documentElement.lang = l; document.title = d.title;
+    $('tagline').textContent = d.tag; $('bBloom').textContent = d.bloom; $('bReset').textContent = d.reset; $('bMsg').textContent = d.msg;
+    $('hint').textContent = d.hint; $('to').textContent = d.to; sig.innerHTML = d.sig;
+    document.querySelectorAll('#lang button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+    $('again').textContent = d.again;
+    document.querySelectorAll('#lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
+    if (sheet.classList.contains('on')) { clearTimeout(typing); run++; ink.classList.remove('done'); ink.textContent = ''; sig.classList.remove('show'); $('again').classList.remove('show'); setTimeout(startWrite, 350); }
+    try { localStorage.setItem('lang', l); } catch (e) {}
+  }
+  document.querySelectorAll('#lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.l)));
+  let saved = 'en'; try { saved = localStorage.getItem('lang') || 'en'; } catch (e) {}
+  setLang(saved === 'fr' ? 'fr' : 'en');
 
   let resizeTimer;
   window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(build, 220); });
